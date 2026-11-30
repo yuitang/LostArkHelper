@@ -18,13 +18,16 @@ class FakeAPI:
     VERIFIED = helper.VERIFIED
     ApiError = helper.ApiError
 
-    def __init__(self, items, signed=True, uncertain=False, reject=False, advances=False):
+    def __init__(self, items, signed=True, uncertain=False, reject=False, advances=False,
+                 sign_complete=False):
         self.items = items
         self.signed = signed
         self.uncertain = uncertain
         self.reject = reject
         # advances=True 模拟阶段型任务：领完推进下一档，状态回到 0 而不是 2。
         self.advances = advances
+        # sign_complete=True 模拟活动签到全部领完：查询接口 is_sign=false，但提交被明确拒绝。
+        self.sign_complete = sign_complete
         self.calls = []
 
     def sign_status(self, config):
@@ -39,6 +42,8 @@ class FakeAPI:
             raise helper.ApiError('模拟超时', 'timeout')
         if self.reject:
             raise helper.ApiError('查询任务信息失败！', 'outer_response', endpoint, -1)
+        if self.sign_complete and endpoint == self.SIGN_IN:
+            raise helper.ApiError('已全部签到完成', 'outer_response', endpoint, -1)
         if endpoint == self.SIGN_IN:
             self.signed = True
             for t in self.items:
@@ -106,6 +111,16 @@ class AutomationTests(unittest.TestCase):
         self.assertEqual(automation.run(api, {}, self.root), 0)
         self.assertFalse((self.root/'pending-operation.json').exists())
         self.assertFalse(api.calls)
+
+    def test_sign_already_complete_still_claims_rewards(self):
+        # 活动签到天数全部领完后，is_sign 仍为 false 但提交被明确拒绝；不能中断整轮领奖。
+        api = FakeAPI([task(6, 1)], signed=False, sign_complete=True)
+        report = {}
+        self.assertEqual(automation.run(api, {}, self.root, report=report), 0)
+        self.assertEqual(report['sign'], 'already_signed')
+        self.assertEqual(report['claimed'], [{'id': 6, 'name': '6'}])
+        self.assertFalse(report['errors'])
+        self.assertFalse((self.root/'pending-operation.json').exists())
 
     def test_new_sign_unlocks_milestone_in_same_run(self):
         api = FakeAPI([task(7, 0)], signed=False)

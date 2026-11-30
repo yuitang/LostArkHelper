@@ -34,6 +34,11 @@ else:
 # 超时、连接中断、返回非 JSON 属于「结果未知」，必须保留待确认记录，避免重复领取。
 DEFINITIVE = frozenset({'outer_response', 'business', 'auth_mismatch'})
 
+# 活动签到天数全部领完后，查询接口的 is_sign 仍可能为 false（例如活动期结束后没有当日条目），
+# 但签到提交会被服务端明确拒绝「已全部签到完成」。此时没有可补的签到，
+# 应跳过签到继续领奖，而不是让整轮执行中断。
+SIGN_COMPLETE_HINT = '已全部签到完成'
+
 # 自动执行允许领取的任务类别（列表里的 type 字段）：1=每日，2=每周，3=活动累计。
 # 领奖接口的 type 参数恒为 1，与任务类别无关——每日、每周、活动累计三类均已实测领取成功。
 AUTO_TASK_TYPES = frozenset({1, 2, 3})
@@ -169,6 +174,12 @@ def run(helper, config, root, check_only=False, report=None, allow_sign=True, al
         except Exception as exc:
             info = error_info(exc, report['stage'])
             definitive = getattr(exc, 'kind', None) in DEFINITIVE
+            # 活动签到已全部完成：服务端明确拒绝本次提交，请求未生效，可以安全跳过签到继续领奖。
+            if action == 'sign' and definitive and SIGN_COMPLETE_HINT in str(exc):
+                guard.unlink(missing_ok=True)
+                report['sign'] = 'already_signed'
+                print('SIGN COMPLETE: 签到已全部完成，跳过签到继续领奖。', flush=True)
+                return 'ok'
             # 查询接口不校验活动 token，领奖接口校验：token 失效时查询照常返回可领取，
             # 领奖却报「查询任务信息失败」，这个文案极易被误读成任务或区服参数有问题。
             info['summary'] += ('。服务端明确拒绝，本次提交未生效；若该任务一直显示可领取，'
