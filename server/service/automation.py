@@ -39,6 +39,11 @@ DEFINITIVE = frozenset({'outer_response', 'business', 'auth_mismatch'})
 # 应跳过签到继续领奖，而不是让整轮执行中断。
 SIGN_COMPLETE_HINT = '已全部签到完成'
 
+# 活动维护期间，签到和领奖提交都会被服务端明确拒绝「活动维护中，敬请期待！」，
+# 但查询接口照常可用。这不是 token 失效，也不应累积领奖冷却：
+# 跳过本轮剩余提交，等维护结束后的下一次执行自动重试。
+MAINTENANCE_HINT = '活动维护中'
+
 # 自动执行允许领取的任务类别（列表里的 type 字段）：1=每日，2=每周，3=活动累计。
 # 领奖接口的 type 参数恒为 1，与任务类别无关——每日、每周、活动累计三类均已实测领取成功。
 AUTO_TASK_TYPES = frozenset({1, 2, 3})
@@ -174,6 +179,12 @@ def run(helper, config, root, check_only=False, report=None, allow_sign=True, al
         except Exception as exc:
             info = error_info(exc, report['stage'])
             definitive = getattr(exc, 'kind', None) in DEFINITIVE
+            # 活动维护中：明确拒绝、提交未生效，但不进冷却、不记 error，跳过本轮剩余提交。
+            if definitive and MAINTENANCE_HINT in str(exc):
+                guard.unlink(missing_ok=True)
+                report['message'] = '活动维护中，本次提交未生效；等维护结束后的下一次执行会自动重试。'
+                print('MAINTENANCE: 活动维护中，跳过本轮剩余提交。', flush=True)
+                return 'maintenance'
             # 活动签到已全部完成：服务端明确拒绝本次提交，请求未生效，可以安全跳过签到继续领奖。
             if action == 'sign' and definitive and SIGN_COMPLETE_HINT in str(exc):
                 guard.unlink(missing_ok=True)
@@ -213,7 +224,7 @@ def run(helper, config, root, check_only=False, report=None, allow_sign=True, al
 
     if not signed and allow_sign:
         if mutate('sign', lambda: helper.request(config, helper.SIGN_IN),
-                  lambda: helper.sign_status(config)) != 'ok':
+                  lambda: helper.sign_status(config)) not in ('ok', 'maintenance'):
             report['message'] = '；'.join(e['summary'] for e in report['errors'])
             return 1
         # 本次签到可能刚好解锁累计签到奖励，刷新后再筛选候选。
@@ -236,9 +247,13 @@ def run(helper, config, root, check_only=False, report=None, allow_sign=True, al
         if outcome == 'unknown':
             # 结果未知：继续提交可能重复领取，必须停在原地等人工确认。
             break
+        if outcome == 'maintenance':
+            # 活动维护中：后续提交也必然被拒，直接结束本轮，等下次执行自动重试。
+            break
         # 服务端明确拒绝某项任务时继续处理下一项，单项不支持不应中断整轮。
     report['stage'] = '执行完成'
-    report['message'] = '；'.join(e['summary'] for e in report['errors'])
+    if report['errors']:
+        report['message'] = '；'.join(e['summary'] for e in report['errors'])
     return 1 if report['errors'] else 0
 
 

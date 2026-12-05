@@ -19,7 +19,7 @@ class FakeAPI:
     ApiError = helper.ApiError
 
     def __init__(self, items, signed=True, uncertain=False, reject=False, advances=False,
-                 sign_complete=False):
+                 sign_complete=False, maintenance=False):
         self.items = items
         self.signed = signed
         self.uncertain = uncertain
@@ -28,6 +28,8 @@ class FakeAPI:
         self.advances = advances
         # sign_complete=True 模拟活动签到全部领完：查询接口 is_sign=false，但提交被明确拒绝。
         self.sign_complete = sign_complete
+        # maintenance=True 模拟活动维护：所有提交均被明确拒绝，查询接口照常可用。
+        self.maintenance = maintenance
         self.calls = []
 
     def sign_status(self, config):
@@ -44,6 +46,8 @@ class FakeAPI:
             raise helper.ApiError('查询任务信息失败！', 'outer_response', endpoint, -1)
         if self.sign_complete and endpoint == self.SIGN_IN:
             raise helper.ApiError('已全部签到完成', 'outer_response', endpoint, -1)
+        if self.maintenance:
+            raise helper.ApiError('活动维护中，敬请期待！', 'outer_response', endpoint, -1)
         if endpoint == self.SIGN_IN:
             self.signed = True
             for t in self.items:
@@ -121,6 +125,25 @@ class AutomationTests(unittest.TestCase):
         self.assertEqual(report['claimed'], [{'id': 6, 'name': '6'}])
         self.assertFalse(report['errors'])
         self.assertFalse((self.root/'pending-operation.json').exists())
+
+    def test_maintenance_skips_remaining_and_does_not_cool_down(self):
+        # 活动维护中：签到被拒后不再尝试领奖，不进冷却、不记 error，本轮按成功收尾。
+        api = FakeAPI([task(6, 1), task(7, 1)], signed=False, maintenance=True)
+        report = {}
+        self.assertEqual(automation.run(api, {}, self.root, report=report), 0)
+        # 签到被拒后仍尝试第一个可领任务；首个领奖也被拒即停止，不再盲试后续任务。
+        self.assertEqual(api.calls, [('sign', None), ('claim', {'task_id': '6', 'type': '1'})])
+        self.assertFalse(report['errors'])
+        self.assertIn('活动维护中', report['message'])
+        self.assertFalse((self.root/'pending-operation.json').exists())
+        # 维护拒绝不累积冷却：下一个任务在维护结束后立即可领。
+        api2 = FakeAPI([task(6, 1), task(7, 1)], signed=False, maintenance=True)
+        self.assertEqual(automation.run(api2, {}, self.root), 0)
+        self.assertEqual(automation.REJECTED, {})
+        # 维护结束后，同样的任务列表可以正常签到并领取。
+        api3 = FakeAPI([task(6, 1), task(7, 1)], signed=False)
+        self.assertEqual(automation.run(api3, {}, self.root), 0)
+        self.assertEqual(len(api3.calls), 3)
 
     def test_new_sign_unlocks_milestone_in_same_run(self):
         api = FakeAPI([task(7, 0)], signed=False)
