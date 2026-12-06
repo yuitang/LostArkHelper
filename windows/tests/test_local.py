@@ -42,9 +42,9 @@ class LocalTests(unittest.TestCase):
             self.assertEqual(check.execute('SELECT value FROM settings').fetchone()[0], '{}')
 
     def test_activity(self):
-        self.assertEqual(helper.VERSION, '2611')
+        self.assertEqual(helper.VERSION, '2612')
         self.assertEqual(set(helper.VERIFIED), set(range(1, 14)))
-        self.assertEqual(helper.INFERRED, frozenset(range(6, 12)))
+        self.assertEqual(helper.INFERRED, frozenset(range(7, 13)))
         self.assertTrue(all(value == 1 for value in helper.VERIFIED.values()))
 
     def test_inferred_claims_only_claimable_unique_and_confirmed(self):

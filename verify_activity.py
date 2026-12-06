@@ -22,4 +22,4 @@ for action in workflow['WFWorkflowActions']:
         assert values['type'] == '1'
         claims.append(int(values['task_id']))
 assert sorted(claims) == manifest['shortcuts']
-print('服务器、Windows、Linux、iPhone 活动配置一致；任务1–13，6–11保留推断标记。')
+print('服务器、Windows、Linux、iPhone 活动配置一致；任务1–13，7–12保留推断标记。')

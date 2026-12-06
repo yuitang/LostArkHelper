@@ -42,9 +42,9 @@ class LocalTests(unittest.TestCase):
             self.assertEqual(check.execute('SELECT value FROM settings').fetchone()[0], '{}')
 
     def test_activity(self):
-        self.assertEqual(helper.VERSION, '2611')
+        self.assertEqual(helper.VERSION, '2612')
         self.assertEqual(set(helper.VERIFIED), set(range(1,14)))
-        self.assertEqual(helper.ACTIVITY['inferred_task_ids'], list(range(6,12)))
+        self.assertEqual(helper.ACTIVITY['inferred_task_ids'], list(range(7,13)))
 
     def test_credentials_encrypted_and_private(self):
         config = {'cookie':'private-test-value', 'form':{'token':'private-test-token'}}

@@ -13,7 +13,7 @@
 
 ## 任务覆盖与证据
 
-本版白名单为任务 ID **1–13**，统一请求 `partnergettaskreward2611`，参数 `task_id=<任务 ID>&type=1`。
+本版白名单为任务 ID **1–13**，统一请求 `partnergettaskreward2612`，参数 `task_id=<任务 ID>&type=1`。
 
 - ID 1 沿用项目现有的服务器端映射，并补入手机端。
 - ID 2–5、12–13 沿用已有领取流程。
