@@ -154,7 +154,10 @@ def run(helper, config, root, check_only=False, report=None, allow_sign=True, al
         pending = json.loads(guard.read_text(encoding='utf-8'))
         action = pending.get('action')
         matched = [t for t in items if t['id'] == action]
-        confirmed = signed if action == 'sign' else len(matched) == 1 and matched[0]['status'] == 2
+        # 与提交后的确认逻辑保持一致：状态不再是「可领取」(1) 就说明上次提交已生效。
+        # 一次性任务变 2，阶段型任务（小队登录 N/4）领完推进下一档、状态回到 0；
+        # 这里若只认 2，阶段任务超时后会留下永久解不开的待确认记录锁住账号。
+        confirmed = signed if action == 'sign' else len(matched) == 1 and matched[0]['status'] != 1
         if confirmed:
             guard.unlink()
         else:

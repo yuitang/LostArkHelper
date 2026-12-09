@@ -116,6 +116,15 @@ class AutomationTests(unittest.TestCase):
         self.assertFalse((self.root/'pending-operation.json').exists())
         self.assertFalse(api.calls)
 
+    def test_recovered_stage_advancement_clears_pending(self):
+        # 阶段型任务领完推进下一档、status 从 1 变 0（而非 2）；上次提交超时留下的
+        # 待确认记录必须能解开，否则该角色会被永久锁住。
+        api = FakeAPI([task(13, 0)], advances=True)
+        automation.save_state(self.root/'pending-operation.json', {'action': 13})
+        self.assertEqual(automation.run(api, {}, self.root), 0)
+        self.assertFalse((self.root/'pending-operation.json').exists())
+        self.assertFalse(api.calls)
+
     def test_sign_already_complete_still_claims_rewards(self):
         # 活动签到天数全部领完后，is_sign 仍为 false 但提交被明确拒绝；不能中断整轮领奖。
         api = FakeAPI([task(6, 1)], signed=False, sign_complete=True)
