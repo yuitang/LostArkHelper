@@ -1,5 +1,5 @@
 {
-  "version": "2611",
+  "version": "2612",
   "verified_claims": {
     "1": 1,
     "2": 1,
@@ -15,6 +15,6 @@
     "12": 1,
     "13": 1
   },
-  "inferred_task_ids": [6, 7, 8, 9, 10, 11],
-  "evidence_note": "verified_claims 为兼容历史代码保留的字段名。ID 6–11 的领取参数按已有接口推断，尚无成功抓包验证；仅在官方返回 status=1 时尝试，type=1，提交后查询确认。"
+  "inferred_task_ids": [7, 8, 9, 10, 11, 12],
+  "evidence_note": "verified_claims 为兼容历史代码保留的字段名。ID 7–12 的领取参数按已有接口推断，尚无成功抓包验证；仅在官方返回 status=1 时尝试，type=1，提交后查询确认。"
 }

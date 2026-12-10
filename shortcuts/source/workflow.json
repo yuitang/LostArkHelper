@@ -29,13 +29,13 @@
       "WFWorkflowActionIdentifier": "is.workflow.actions.comment",
       "WFWorkflowActionParameters": {
         "UUID": "0B102863-8F64-40B8-9F3E-920B98A73601",
-        "WFCommentActionText": "2611 手机白名单任务 1–13，领取 type=1。ID 6–11 为根据任务列表及已知接口推断的参数，尚无成功抓包佐证；仅在最新状态为可领取时提交。各端同步维护。"
+        "WFCommentActionText": "2612 手机白名单任务 1–13，领取 type=1。ID 7–12 为根据任务列表及已知接口推断的参数，尚无成功抓包佐证；仅在最新状态为可领取时提交。各端同步维护。"
       }
     },
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.comment",
       "WFWorkflowActionParameters": {
-        "WFCommentActionText": "首次只需粘贴官方活动登录链接，后续自动读取签到领奖。链接保存在 iCloud Drive/Shortcuts/lostark-local-link.txt；删除可重新设置。链接含登录凭据，勿分享。2611 活动仅领任务 1–13（6–11 参数为推断）。不支持并行运行，提交后异常须先在 App 核实。",
+        "WFCommentActionText": "首次只需粘贴官方活动登录链接，后续自动读取签到领奖。链接保存在 iCloud Drive/Shortcuts/lostark-local-link.txt；删除可重新设置。链接含登录凭据，勿分享。2612 活动仅领任务 1–13（6–11 参数为推断）。不支持并行运行，提交后异常须先在 App 核实。",
         "UUID": "DF199A6F-2B65-46A0-A2F6-038C9811A6A5"
       }
     },
@@ -5513,7 +5513,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
       "WFWorkflowActionParameters": {
-        "WFTextActionText": "命运方舟助手 · 2611",
+        "WFTextActionText": "命运方舟助手 · 2612",
         "UUID": "839B9CCF-6314-4775-88E0-3CF13BF8135A"
       }
     },
@@ -5730,7 +5730,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnersignlist2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnersignlist2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -6791,7 +6791,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnersignin2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnersignin2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -7609,7 +7609,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnersignlist2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnersignlist2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -8755,7 +8755,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -10500,7 +10500,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -12323,7 +12323,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -13175,7 +13175,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -15104,7 +15104,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -16927,7 +16927,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -17779,7 +17779,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -19708,7 +19708,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -21531,7 +21531,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -22383,7 +22383,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -24312,7 +24312,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -26135,7 +26135,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -26987,7 +26987,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -28916,7 +28916,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -30739,7 +30739,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -31591,7 +31591,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -33520,7 +33520,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -35343,7 +35343,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -36195,7 +36195,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -38124,7 +38124,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -39947,7 +39947,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -40799,7 +40799,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -42728,7 +42728,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -44551,7 +44551,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -45403,7 +45403,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -47332,7 +47332,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -49155,7 +49155,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -50007,7 +50007,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -51936,7 +51936,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -53759,7 +53759,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -54611,7 +54611,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -56540,7 +56540,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -58363,7 +58363,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -59215,7 +59215,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -61144,7 +61144,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -62967,7 +62967,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -63819,7 +63819,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -65748,7 +65748,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -67571,7 +67571,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergettaskreward2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
@@ -68423,7 +68423,7 @@
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
       "WFWorkflowActionParameters": {
-        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2611",
+        "WFURL": "https://api.bbs.lostark.qq.com/partnergetusertask2612",
         "WFHTTPMethod": "POST",
         "WFHTTPBodyType": "Form",
         "WFFormValues": {
